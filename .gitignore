@@ -1,0 +1,48 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.*
+*.key
+*.token
+*_secret
+credentials.*
+secrets.*
+
+# Logs & Cache
+*.log
+logs/
+cache/
+__pycache__/
+*.pyc
+
+# History & Private
+history/
+private/
+drafts/
+*.bak
+*.tmp
+
+# Personal data — users should populate these themselves
+data/learning/lessons/*
+data/learning/reports/*
+memory/success/*
+memory/failure/*
+!data/learning/lessons/.gitkeep
+!data/learning/reports/.gitkeep
+!memory/success/.gitkeep
+!memory/failure/.gitkeep
+
+# User project files (uncomment to ignore your own)
+# character_library/*
+# worldbook/world-*.md
+# outputs/*

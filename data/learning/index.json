@@ -1,0 +1,40 @@
+{
+  "updated": "2026-06-08T00:00:00Z",
+  "version": "1.0",
+  "stats": {
+    "total_lessons": 0,
+    "total_patterns": 0,
+    "active_beliefs": 24,
+    "challenged_beliefs": 0,
+    "overturned_beliefs": 0
+  },
+  "lessons": {},
+  "patterns": {},
+  "beliefs": {
+    "叙事优先": {"status": "active", "supporting": [], "conflicting": []},
+    "情绪驱动": {"status": "active", "supporting": [], "conflicting": []},
+    "镜头 > 提示词": {"status": "active", "supporting": [], "conflicting": []},
+    "世界观 > 单图": {"status": "active", "supporting": [], "conflicting": []},
+    "光的方向 = 情绪的语言": {"status": "active", "supporting": [], "conflicting": []},
+    "光比 = 情绪强度": {"status": "active", "supporting": [], "conflicting": []},
+    "情绪→光影映射": {"status": "active", "supporting": [], "conflicting": []},
+    "低机位的叙事力量": {"status": "active", "supporting": [], "conflicting": []},
+    "广角的环境叙事": {"status": "active", "supporting": [], "conflicting": []},
+    "景别 = 情绪距离": {"status": "active", "supporting": [], "conflicting": []},
+    "电影感的骨架": {"status": "active", "supporting": [], "conflicting": []},
+    "游戏 CG 感": {"status": "active", "supporting": [], "conflicting": []},
+    "过度锐化": {"status": "active", "supporting": [], "conflicting": []},
+    "AI 塑料感": {"status": "active", "supporting": [], "conflicting": []},
+    "完美皮肤": {"status": "active", "supporting": [], "conflicting": []},
+    "四种核心风格": {"status": "active", "supporting": [], "conflicting": []},
+    "风格锁定 vs 混合": {"status": "active", "supporting": [], "conflicting": []},
+    "导演五问不可跳过": {"status": "active", "supporting": [], "conflicting": []},
+    "提示词是最后一步": {"status": "active", "supporting": [], "conflicting": []},
+    "剧本创作阶梯式交付 + 三自检": {"status": "active", "supporting": [], "conflicting": []},
+    "AIGC 导演 Agent · 执行层规则": {"status": "active", "supporting": [], "conflicting": []}
+  },
+  "tag_index": {},
+  "pending_alerts": [],
+  "last_report": null,
+  "next_report_due": null
+}
