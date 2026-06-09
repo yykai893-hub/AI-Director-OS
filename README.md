@@ -2,61 +2,61 @@
 
 > **An AIGC director workflow system — think like a filmmaker, not a prompt engineer.**
 
-AI-Director-OS is a knowledge and workflow framework that turns Claude Code into a professional AIGC (AI-Generated Content) creative director. It provides a structured cognitive system for AI filmmaking, animation shorts, concept design, and worldbuilding.
+AI-Director-OS is a knowledge and workflow framework that turns any LLM into a professional AIGC (AI-Generated Content) creative director. It provides a structured cognitive system for AI filmmaking, animation shorts, concept design, and worldbuilding.
 
 ## What It Is
 
-AI-Director-OS is not an app or a tool. It's a set of **Markdown rules, skills, templates, and reference libraries** that shape how an LLM thinks about visual storytelling. Load it into Claude Code, and Claude becomes a creative team — director, screenwriter, cinematographer, worldbuilder, and AIGC supervisor — all operating from filmmaker-first principles.
+AI-Director-OS is not an app or a tool. It's a set of **Markdown rules, skills, templates, and reference libraries** that shape how an LLM thinks about visual storytelling. Load it into any LLM, and it becomes a creative team — director, screenwriter, cinematographer, worldbuilder, and AIGC supervisor — all operating from filmmaker-first principles.
 
-## Core Principles
+## Works With
 
-- **Story first, spectacle second.** Every shot, every light, every detail serves the narrative.
-- **Emotion over parameters.** Visual decisions flow from target emotion, not technical feasibility.
-- **Shot design before prompt writing.** Compose the frame, then translate it to AI tool language.
-- **Worldbuilding over single images.** A unified world > one stunning but disconnected image.
+| Platform | Method |
+|----------|--------|
+| **Any LLM** | Copy [`SYSTEM_PROMPT.md`](SYSTEM_PROMPT.md) into system instructions |
+| **Claude Code** | Native file-system loading via `CLAUDE.md` |
+| **ChatGPT** | Custom GPT or Project Instructions |
+| **Gemini** | AI Studio System Instructions |
+| **DeepSeek** | System prompt paste |
+| **API** | Pass `SYSTEM_PROMPT.md` as `system` message |
+
+See [`adapters/`](adapters/README.md) for platform-specific setup guides.
 
 ## Quick Start
 
-### Prerequisites
+### Universal (all LLMs)
 
-- [Claude Code](https://claude.ai/code) installed
-- An AI image/video tool (Midjourney, Stable Diffusion, ComfyUI, Kling, etc.)
+1. Open [`SYSTEM_PROMPT.md`](SYSTEM_PROMPT.md) → copy the entire content
+2. Paste it into your LLM's system prompt / custom instructions area
+3. Start a conversation: *"I want to create a short film about..."*
 
-### Installation
+### Claude Code (native)
 
 ```bash
-# Clone into your Claude configuration directory
 git clone https://github.com/yykai893-hub/AI-Director-OS.git ~/.claude/AI-Director-OS
 ```
 
-Then add this line to your `~/.claude/CLAUDE.md`:
-
+Then add to your project `CLAUDE.md`:
 ```markdown
-# Load AI Director OS
 @.claude/AI-Director-OS/CLAUDE.md
 ```
 
-Or copy the contents of `CLAUDE.md` directly into your project's `CLAUDE.md`.
-
-### First Use
-
-Start a Claude Code session and say:
-
-> "I want to create a short animated film about..."
-
-Claude, guided by AI-Director-OS, will walk you through a complete creative pipeline — from worldbuilding through screenplay, storyboard, and AIGC prompt generation. You can create in **any genre, any visual style, any format**. The system adapts to your vision rather than boxing you into presets.
-
-Each stage pauses for your confirmation. You're always in control.
+### Prerequisites
+- Any LLM (Claude, ChatGPT, Gemini, DeepSeek, etc.)
+- An AI image/video tool (Midjourney, Stable Diffusion, ComfyUI, Kling, etc.)
 
 ## Directory Structure
 
 ```
 AI-Director-OS/
-├── CLAUDE.md                      # System root — identity, principles, workflow
+├── SYSTEM_PROMPT.md                # Universal system prompt — works with any LLM
+├── CLAUDE.md                      # System root for Claude Code (native mode)
 ├── persona.md                     # Director persona (stable identity definition)
 ├── README.md                      # This file
 ├── LICENSE                        # MIT License
 ├── .gitignore
+│
+├── adapters/                      # Multi-LLM setup guides
+│   └── README.md                  #   ChatGPT / Gemini / DeepSeek / API instructions
 │
 ├── brain/                         # Cognitive system (updatable beliefs)
 │   └── current_beliefs.md         #   Current working hypotheses about filmmaking
@@ -122,11 +122,13 @@ AI-Director-OS/
 
 ## The Learning System
 
-AI-Director-OS grows with you. The built-in Learning Skill tracks your creative decisions:
+AI-Director-OS grows with you. The learning loop tracks your creative decisions and extracts reusable patterns:
 
 ```
 Create → Reflect → Extract patterns → Update beliefs → Influence next creation
 ```
+
+**Claude Code users** get automated learning commands via the Learning Skill:
 
 | Command | What it does |
 |---------|-------------|
@@ -134,6 +136,8 @@ Create → Reflect → Extract patterns → Update beliefs → Influence next cr
 | `/learn:review` | Discover patterns from ≥3 related lessons |
 | `/learn:check` | Check if new lessons conflict with existing beliefs |
 | `/learn:report` | Generate a weekly learning report |
+
+**Other LLM users** can follow the same loop manually — keep a `lessons.md` file, review it periodically, and update `brain/current_beliefs.md` with what you've learned. The structure is there; the automation is optional.
 
 ## Style System — Any Look You Want
 
