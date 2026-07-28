@@ -9,16 +9,17 @@
 | 路径 | 内容 |
 |------|------|
 | [_template.md](_template.md) | 世界观创建模板 — 新世界从此复制 |
-| [项目世界文件] | 按故事项目创建，格式：`world-<name>.md` |
+| `projects/<project-id>/worldbook.md` | 每个项目独立的世界观文件 |
 
 ---
 
 ## 使用流程
 
-1. 复制 `_template.md` → 重命名为 `world-<世界名>.md`
+1. 复制 `_template.md` → `projects/<project-id>/worldbook.md`
 2. 填入：核心设定 → 物理法则 → 地理 → 社会结构 → 视觉锚点
-3. 绑定一个主导风格（从 [stylebook/](../stylebook/) 中选择）
-4. 在创作该世界的画面时，将 worldbook 文件作为上下文加载
+3. 在项目自己的 `style-profile.md` 中定义视觉方向；不要求从 stylebook 选择
+4. 只有该项目被激活时才加载对应 worldbook
+5. 切换项目后卸载该世界观，不得把其规则写入通用知识库
 
 ---
 

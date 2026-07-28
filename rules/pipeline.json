@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "2.1.0",
+  "source_of_truth": true,
+  "project_isolation_policy": "rules/project-isolation.json",
+  "default_batch_size": 2,
+  "state_template": "templates/project-state.json",
+  "stages": [
+    "worldbuilding",
+    "screenwriting",
+    "storyboard",
+    "prompt_supervision",
+    "asset_consolidation",
+    "qa",
+    "production_ready"
+  ],
+  "batch_loop": [
+    "screenwriting",
+    "storyboard",
+    "prompt_supervision"
+  ],
+  "transitions": {
+    "worldbuilding_complete": {
+      "continue": "enter_screenwriting"
+    },
+    "screenwriting_complete": {
+      "continue": "enter_storyboard",
+      "modify": "stay_screenwriting"
+    },
+    "storyboard_complete": {
+      "continue": "enter_prompt_supervision",
+      "modify": "stay_storyboard"
+    },
+    "prompt_supervision_complete": {
+      "continue": "enter_next_batch_or_qa",
+      "modify": "stay_prompt_supervision"
+    },
+    "all_batches_complete": {
+      "continue": "enter_qa",
+      "consolidate_assets": "enter_asset_consolidation"
+    },
+    "asset_consolidation_complete": {
+      "continue": "enter_qa"
+    },
+    "qa_complete": {
+      "continue": "enter_production_ready",
+      "modify": "return_to_target_stage"
+    }
+  },
+  "confirmation_policy": {
+    "ask_once_after_stage_output": true,
+    "approval_terms": [
+      "继续",
+      "可以",
+      "没问题",
+      "确认",
+      "通过"
+    ],
+    "approval_is_direct_transition": true,
+    "do_not_repeat_confirmation": true,
+    "ambiguous_continue_uses_persisted_state": true
+  },
+  "skip_policy": {
+    "allowed_only_when_explicit": true,
+    "record_skipped_stage": true,
+    "warn_once": true
+  },
+  "asset_policy": {
+    "per_unit_reference_sheets": "embedded_in_screenwriting_output",
+    "final_asset_bible": "optional_consolidation_before_qa"
+  },
+  "supervision_policy": {
+    "generation_supervisor": "integrated_with_prompt_stage",
+    "required_fields": [
+      "generation_risk",
+      "recommended_method",
+      "postproduction_notes",
+      "generation_order"
+    ]
+  },
+  "state_policy": {
+    "persist_after_every_stage": true,
+    "required_fields": [
+      "project_id",
+      "project_manifest",
+      "current_batch",
+      "unit_range",
+      "unit_kind",
+      "stage",
+      "stage_status",
+      "completed",
+      "skipped",
+      "loaded_project_files",
+      "updated_at"
+    ]
+  }
+}

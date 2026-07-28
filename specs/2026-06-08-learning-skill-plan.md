@@ -49,17 +49,17 @@ AI-Director-OS/
 - [ ] **步骤 1：创建所有目录**
 
 ```bash
-mkdir -p "~/.claude/AI-Director-OS/skills/learning"
-mkdir -p "~/.claude/AI-Director-OS/data/learning/lessons"
-mkdir -p "~/.claude/AI-Director-OS/data/learning/reports"
-mkdir -p "~/.claude/AI-Director-OS/data/learning/archive"
+mkdir -p "skills/learning"
+mkdir -p "data/learning/lessons"
+mkdir -p "data/learning/reports"
+mkdir -p "data/learning/archive"
 ```
 
 - [ ] **步骤 2：验证目录结构**
 
 ```bash
-ls -la "~/.claude/AI-Director-OS/skills/"
-ls -la "~/.claude/AI-Director-OS/data/learning/"
+ls -la "skills/"
+ls -la "data/learning/"
 ```
 
 预期：四个新目录都存在。
@@ -97,7 +97,7 @@ ls -la "~/.claude/AI-Director-OS/data/learning/"
 - [ ] **步骤 2：验证文件**
 
 ```bash
-cat "~/.claude/AI-Director-OS/data/learning/index.json"
+cat "data/learning/index.json"
 ```
 
 ---
@@ -132,7 +132,7 @@ cat "~/.claude/AI-Director-OS/data/learning/index.json"
 - [ ] **步骤 2：验证文件**
 
 ```bash
-cat "~/.claude/AI-Director-OS/data/learning/patterns.md"
+cat "data/learning/patterns.md"
 ```
 
 ---
@@ -158,7 +158,7 @@ cat "~/.claude/AI-Director-OS/data/learning/patterns.md"
 - [ ] **步骤 2：验证文件**
 
 ```bash
-cat "~/.claude/AI-Director-OS/data/learning/archive/overturned-beliefs.md"
+cat "data/learning/archive/overturned-beliefs.md"
 ```
 
 ---
@@ -173,7 +173,7 @@ cat "~/.claude/AI-Director-OS/data/learning/archive/overturned-beliefs.md"
 - [ ] **步骤 1：备份原文件**
 
 ```bash
-cp "~/.claude/AI-Director-OS/brain/current_beliefs.md" "~/.claude/AI-Director-OS/brain/current_beliefs.md.bak"
+cp "brain/current_beliefs.md" "brain/current_beliefs.md.bak"
 ```
 
 - [ ] **步骤 2：在文件头部增加元信息块**
@@ -254,7 +254,7 @@ cp "~/.claude/AI-Director-OS/brain/current_beliefs.md" "~/.claude/AI-Director-OS
 - [ ] **步骤 6：验证迁移完整性**
 
 ```bash
-wc -l "~/.claude/AI-Director-OS/brain/current_beliefs.md"
+wc -l "brain/current_beliefs.md"
 # 对比原文件行数（原约 271 行，预计增加约 120 行结构化字段 + 20 行管理规则）
 ```
 
@@ -379,7 +379,7 @@ confidence = min(1.0, 0.4 + (supporting_lesson_count - 3) × 0.1 - conflicting_l
 - [ ] **步骤 2：验证文件**
 
 ```bash
-cat "~/.claude/AI-Director-OS/skills/learning/LEARNING.md" | head -20
+cat "skills/learning/LEARNING.md" | head -20
 ```
 
 ---
@@ -660,7 +660,7 @@ Claude 在对话中观察到以下情况时，**必须主动提议**记录 Lesso
 
 AI-Director-OS 通过 Learning Skill 持续成长。
 
-**核心 Skill：** [learning/](learning/SKILL.md) — 每次新会话自动加载。
+**核心 Skill：** [learning/](../skills/learning/SKILL.md) — 每次新会话自动加载。
 
 ### 认知闭环
 
@@ -746,8 +746,8 @@ durable: true
 - [ ] **步骤 1：验证目录完整性**
 
 ```bash
-echo "=== Skills ===" && ls "~/.claude/AI-Director-OS/skills/"
-echo "=== Data ===" && ls -R "~/.claude/AI-Director-OS/data/learning/"
+echo "=== Skills ===" && ls "skills/"
+echo "=== Data ===" && ls -R "data/learning/"
 ```
 
 预期输出包含：
@@ -762,7 +762,7 @@ echo "=== Data ===" && ls -R "~/.claude/AI-Director-OS/data/learning/"
 - [ ] **步骤 2：验证 Belief 迁移**
 
 ```bash
-grep "支持 Lesson" "~/.claude/AI-Director-OS/brain/current_beliefs.md" | wc -l
+grep "支持 Lesson" "brain/current_beliefs.md" | wc -l
 ```
 
 预期：≥ 24（每条信念一条）
@@ -770,8 +770,8 @@ grep "支持 Lesson" "~/.claude/AI-Director-OS/brain/current_beliefs.md" | wc -l
 - [ ] **步骤 3：验证 SKILL.md 可被识别**
 
 ```bash
-grep "name:" "~/.claude/AI-Director-OS/skills/learning/SKILL.md"
-grep "Use when" "~/.claude/AI-Director-OS/skills/learning/SKILL.md"
+grep "name:" "skills/learning/SKILL.md"
+grep "Use when" "skills/learning/SKILL.md"
 ```
 
 - [ ] **步骤 4：测试一条 Lesson 归档**
@@ -789,7 +789,7 @@ grep "Use when" "~/.claude/AI-Director-OS/skills/learning/SKILL.md"
 - [ ] **步骤 5：清理测试数据**
 
 ```bash
-rm "~/.claude/AI-Director-OS/data/learning/lessons/2026-06-08-"*
+rm "data/learning/lessons/2026-06-08-"*
 ```
 
 手动重置 index.json 的 stats.total_lessons 为 0。
@@ -798,10 +798,10 @@ rm "~/.claude/AI-Director-OS/data/learning/lessons/2026-06-08-"*
 
 ```bash
 echo "=== Final check ==="
-echo "Skills:" && ls "~/.claude/AI-Director-OS/skills/learning/"
-echo "Data:" && ls "~/.claude/AI-Director-OS/data/learning/"
-echo "Beliefs updated:" && grep "支持 Lesson" "~/.claude/AI-Director-OS/brain/current_beliefs.md" | wc -l
-echo "Director updated:" && grep "learning" "~/.claude/AI-Director-OS/skills/director.md" | wc -l
+echo "Skills:" && ls "skills/learning/"
+echo "Data:" && ls "data/learning/"
+echo "Beliefs updated:" && grep "支持 Lesson" "brain/current_beliefs.md" | wc -l
+echo "Director updated:" && grep "learning" "skills/director.md" | wc -l
 ```
 
 ---

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "project_id": "replace-with-project-id",
+  "updated": "YYYY-MM-DDTHH:mm:ssZ",
+  "stats": {
+    "total_lessons": 0,
+    "total_patterns": 0
+  },
+  "lessons": {},
+  "patterns": {}
+}

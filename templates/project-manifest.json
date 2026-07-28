@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "project_id": "replace-with-kebab-case-id",
+  "title": "未命名项目",
+  "status": "active",
+  "load_by_default": false,
+  "paths": {
+    "state": "state.json",
+    "style": "style-profile.md",
+    "worldbook": "worldbook.md",
+    "characters": "characters.md",
+    "assets": "assets.md",
+    "memory": "memory",
+    "learning": "learning"
+  },
+  "isolation": {
+    "mode": "strict",
+    "allow_global_style_inheritance": false,
+    "allow_global_learning_promotion": false,
+    "protected_terms": [
+      "项目标题",
+      "角色专名",
+      "项目独有视觉词"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "1.0.0",
+  "source_of_truth": true,
+  "project_root": "projects",
+  "manifest_name": "project.json",
+  "max_active_projects": 1,
+  "activation": {
+    "requires_explicit_project_id_or_project_state": true,
+    "no_active_project_means_neutral_context": true,
+    "never_infer_from_example_or_previous_project": true,
+    "clear_previous_project_context_on_switch": true
+  },
+  "loading": {
+    "shared_always": [
+      "rules",
+      "skills",
+      "brain"
+    ],
+    "shared_on_demand": [
+      "stylebook",
+      "shot_library",
+      "prompts",
+      "character_library",
+      "worldbook"
+    ],
+    "never_auto_load": [
+      "projects",
+      "references/examples",
+      "outputs",
+      "memory"
+    ],
+    "active_project_only": true,
+    "forbid_sibling_project_reads": true,
+    "project_style_overrides_shared_references": true
+  },
+  "project_manifest": {
+    "required_fields": [
+      "project_id",
+      "title",
+      "status",
+      "load_by_default",
+      "paths",
+      "isolation"
+    ],
+    "load_by_default_must_be_false": true,
+    "protected_terms_required": true
+  },
+  "learning": {
+    "project_lessons_stay_inside_project": true,
+    "single_project_cannot_change_global_beliefs": true,
+    "global_pattern_min_lessons": 3,
+    "global_pattern_min_distinct_projects": 2,
+    "global_belief_requires_user_confirmation": true,
+    "project_style_preferences_are_never_global": true
+  },
+  "recovery": {
+    "missing_state": "stop_and_request_project_selection",
+    "invalid_state": "do_not_guess_or_load_any_project",
+    "unknown_project_id": "stop_without_loading_sibling_projects"
+  }
+}

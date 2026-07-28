@@ -1,6 +1,6 @@
-# Stable Diffusion / ComfyUI 提示词模式库
+# Stable Diffusion / ComfyUI 可选模式库
 
-> 适用于 SDXL、SD 3.x 系列及 ComfyUI 工作流的提示词模式。
+> 本文件不会自动加载。只有当前项目明确选择 Stable Diffusion / ComfyUI 和相应风格模块时才使用；所有参数与负面词都属于项目配置。
 
 ---
 
@@ -15,24 +15,28 @@
 ### 负向提示词结构
 
 ```
-[四条红线通用] + [风格专属负向] + [解剖/技术负向]
+[当前项目禁项] + [解剖/技术负向]
 ```
 
 ---
 
-## 通用正向前缀（可以叠加在每种风格前）
+## 通用正向前缀（按需选用）
 
 ```
-cinematic shot, masterpiece, best quality, 8k, highly detailed,
-film still, anamorphic widescreen, 2.39:1 aspect ratio,
-professional cinematography, film grain, subtle noise
+motivated practical lighting, coherent spatial composition,
+physically plausible materials, controlled depth of field,
+anamorphic widescreen composition, subtle film grain
 ```
+
+不要把 `masterpiece`、`best quality`、`8k`、`highly detailed` 当作固定前缀。优先写清主体关系、材质、光源方向和构图；仅在目标模型的实测结果证明有效时，才作为模型专属配置启用。
 
 ---
 
-## 通用负向提示词（全风格负载）
+## 条件式负向提示词
 
-### 四条红线核心
+技术缺陷项可以按风险使用；审美项只有当前项目明确排除时才启用。
+
+### 可选审美排除项
 ```
 game CG, 3D render, Unreal Engine, Unity, plastic skin, over-sharpened,
 perfect skin, airbrushed, wax figure, glossy, synthetic appearance,
@@ -145,7 +149,7 @@ busy composition, cluttered frame
 | 细节保留 | Detailer / FaceDetailer |
 | 降塑料感 | 降低 CFG Scale 至 5-7 |
 
-### 推荐 Sampling 参数
+### 待项目验证的 Sampling 参数起点
 
 ```
 Sampler: DPM++ 2M Karras / Euler Ancestral

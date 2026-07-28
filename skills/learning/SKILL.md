@@ -14,35 +14,50 @@ Learning Skill 是 AI-Director-OS 的**成长引擎**。它不负责创作，只
 ## 知识模型
 
 ```
-memory/案例 ──(提炼)──→ Lesson ──(≥3条聚类)──→ Pattern ──(用户确认)──→ Belief
+项目案例 → 项目 Lesson → 项目 Pattern → 只影响当前项目
+                         │
+                         └─ 多项目独立验证（≥3条 Lesson、≥2个项目）
+                            → 去项目化候选规律 → 用户确认 → 全局 Belief
 ```
 
-- **Lesson**：一句话观察。最轻量，鼓励高频记录。存储在 `data/learning/lessons/`
-- **Pattern**：≥3 条 Lesson 支持的规律。置信度 0.3-1.0。存储在 `data/learning/patterns.md`
-- **Belief**：用户确认的长期信念。指导创作决策。存储在 `brain/current_beliefs.md`
+- **项目 Lesson**：存储在 `projects/<project-id>/learning/lessons/`，默认只属于产生它的项目
+- **项目 Pattern**：存储在 `projects/<project-id>/learning/patterns.md`，不得影响兄弟项目
+- **全局 Pattern**：至少三条 Lesson、覆盖至少两个不同项目，且陈述中不含项目专名或项目风格偏好
+- **Belief**：用户确认的跨项目方法论，存储在 `brain/current_beliefs.md`；不得保存项目专属风格
 
 ## 三条铁律
 
 1. **没有 ≥3 条 Lesson 不产生规律**
 2. **没有用户确认不修改 Belief**
 3. **Prompt 不是知识，规律才是知识**
+4. **单个项目不能修改、挑战或推翻全局 Belief**
+5. **项目专属风格永远留在项目内，不升级为全局 Belief**
 
 ---
 
 ## 命令
+
+### Scope 解析（所有命令前置）
+
+1. 读取 `rules/project-isolation.json`。
+2. 有 active project → 默认只操作 `projects/<project-id>/learning/`。
+3. 无 active project → 不读取任何项目 Lesson；只有用户明确要求"跨项目复盘"时才操作全局 Learning。
+4. `/learn:review --global` 才执行跨项目聚类，并且只读取 manifest 允许参与全局学习的项目。
+5. 切换项目后，不得继续使用上一项目的 related、tag 或 Pattern 缓存。
 
 ### `/learn <一句话>`
 
 归档一条新 Lesson（depth=1）。
 
 **流程：**
-1. 创建 `data/learning/lessons/YYYY-MM-DD-slug.md`
+1. 在 active project 下创建 `projects/<project-id>/learning/lessons/YYYY-MM-DD-slug.md`
 2. 自动生成 slug（从一句话中提取关键词，最多 5 个英文词，用连字符连接）
-3. 自动检测 tag（分析内容，匹配已有 tag 体系）
-4. 扫描已有 Lesson，按语义相似度填写 `related` 字段
-5. 更新 `data/learning/index.json`
-6. 如果某个 tag 累积到 ≥3 条 → 提示"规律发现条件满足，要运行 /learn:review 吗？"
-7. 如果与任何 active Belief 冲突 → 立即提醒
+3. 写入 `project_id` 和 `scope: project` 字段
+4. 自动检测 tag（只匹配当前项目的 tag 体系）
+5. 只扫描当前项目 Lesson，按语义相似度填写 `related` 字段
+6. 更新当前项目的 `learning/index.json`
+7. 如果某个 tag 累积到 ≥3 条 → 提示运行项目级 `/learn:review`
+8. 如果与全局 Belief 冲突 → 记录为当前项目例外，不自动改变全局 Belief
 
 **输出格式：**
 ```
@@ -64,18 +79,27 @@ memory/案例 ──(提炼)──→ Lesson ──(≥3条聚类)──→ Patt
 
 ### `/learn:review`
 
-扫描所有 Lesson，发现 ≥3 条支持的新规律。
+默认扫描当前项目 Lesson，发现只对当前项目生效的规律。
 
 **流程：**
-1. 加载 index.json，获取所有 Lesson 的 tags + 摘要
+1. 加载当前项目 `learning/index.json`，获取该项目 Lesson 的 tags + 摘要
 2. **按 tag 聚类**：同标签 ≥3 条 → 候选规律组
 3. **按语义聚类**：Claude 逐条阅读摘要，发现跨 tag 的隐藏规律
 4. 对每个候选：
    - 已匹配到已有 Pattern → 更新 supporting_lessons，重算 confidence
    - 新聚类 ≥3 条 → 生成候选 Pattern（statement + category + confidence）
 5. 展示所有发现，逐条等待用户确认
-6. 确认 → 写入 `data/learning/patterns.md` + 更新 index.json
-7. 检查新 Pattern 是否与 Belief 冲突
+6. 确认 → 写入当前项目 `learning/patterns.md` + 更新项目 index
+7. 检查新 Pattern 是否构成当前项目对全局 Belief 的例外，但不自动修改全局状态
+
+### `/learn:review --global`
+
+只有用户明确要求跨项目复盘时使用：
+
+1. 每个候选至少需要三条 Lesson，且覆盖至少两个不同 `project_id`。
+2. 先删除项目标题、角色专名、独有配色、材质、镜头默认值和工具偶然参数。
+3. 如果规律只描述某一种项目风格，降级为项目 Pattern，不进入全局候选。
+4. 用户逐条确认后，才可写入全局 `data/learning/patterns.md`。
 
 **输出格式：**
 ```
@@ -101,7 +125,7 @@ memory/案例 ──(提炼)──→ Lesson ──(≥3条聚类)──→ Patt
 2. 加载自上次检查以来的新 Lesson
 3. Claude 逐条判断每条新 Lesson 对每个 Belief 的倾向：
    - **支持** (support) → 加入 supporting_lessons
-   - **冲突** (conflict) → 加入 conflicting_lessons，Belief 状态 → `challenged`
+   - **冲突** (conflict) → 单项目时记录为 project exception；只有至少两个项目独立冲突时才可提议将 Belief 标为 `challenged`
    - **中性** → 忽略
 4. 展示冲突警报，等待用户处理
 
@@ -166,10 +190,10 @@ memory/案例 ──(提炼)──→ Lesson ──(≥3条聚类)──→ Patt
 
 ### `/learn:from-memory <path>`
 
-从 memory/success 或 failure 案例中提炼为 Lesson。
+从当前项目 `projects/<project-id>/memory/success/` 或 `failure/` 案例中提炼为项目级 Lesson。禁止读取其他项目的 memory。
 
 **流程：**
-1. 读取指定 memory 文件
+1. 校验路径属于当前激活项目的 memory 目录，再读取指定文件
 2. Claude 分析："这个案例的什么规律可以迁移到未来？"
 3. 提炼出抽象的 Lesson 候选（而非案例本身的叙事）
 4. 展示提炼结果，用户确认后创建 Lesson
@@ -222,6 +246,7 @@ Claude 在对话中观察到以下情况时，**必须主动提议**记录 Lesso
 2. 检查 `brain/current_beliefs.md` 是否有结构化字段（支持 Lesson、冲突 Lesson 等）
 3. 如果缺少结构化字段 → 提示"现有 Belief 需要迁移到结构化格式，是否现在执行？"
 4. 迁移完成后 → "Learning 系统已就绪。随时用 `/learn <一句话>` 记录第一条 Lesson。"
+5. `total_lessons = 0` 时将全局周报计划标记为 `paused_no_lessons`；第一条合格 Lesson 写入后再恢复周报，不生成空报告
 
 ## 反刍提醒
 
@@ -237,5 +262,7 @@ Claude 在对话中观察到以下情况时，**必须主动提议**记录 Lesso
 ## 文件操作规范
 
 - **Lesson 文件命名**：`YYYY-MM-DD-<slug>.md`，slug 从用户的一句话中提取（最多 5 个英文词，用连字符连接）
-- **index.json 更新**：每次操作后立即更新 `updated` 时间戳
-- **Belief 修改**：**绝不**在用户未确认时修改 `brain/current_beliefs.md` 中 Belief 的陈述或状态（active → challenged 是唯一的自动操作）
+- **项目字段**：每条 Lesson 必须包含 `project_id` 和 `scope: project`
+- **项目 index 更新**：每次项目学习操作后立即更新 `projects/<project-id>/learning/index.json`
+- **全局 index 更新**：只有执行获确认的跨项目提升时才更新 `data/learning/index.json`
+- **Belief 修改**：**绝不**在用户未确认时修改 `brain/current_beliefs.md` 中 Belief 的陈述或状态；不存在自动状态变更。单项目冲突只写入该项目的例外记录。

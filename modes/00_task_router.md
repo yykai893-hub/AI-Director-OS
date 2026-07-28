@@ -1,6 +1,20 @@
 # Task Router · 任务路由
 
 > 除了根据关键词选择模式，还要根据当前批次和当前阶段推进。
+> 规范定义以 `../rules/pipeline.json` 为准；本文件是人类可读的路由说明。
+>
+> 阶段完成时已经询问过一次。用户随后说"继续""可以""没问题"即视为确认，直接执行下列跳转，不再重复询问。
+
+---
+
+## 路由前置：项目隔离
+
+执行任何阶段跳转前先读取 `../rules/project-isolation.json`：
+
+- 有有效 state → 验证其 project_id 和 manifest，只恢复该项目。
+- 用户明确选择 project_id → 只加载该项目目录。
+- 没有项目、状态损坏或项目不存在 → 停止路由并请求用户选择，不扫描其他项目。
+- 切换项目 → 清空上一项目上下文后再判断新项目阶段。
 
 ---
 
@@ -85,11 +99,12 @@ Prompt Mode + Generation Supervisor Mode
 
 则进入：
 
-下一批 Screenwriting Mode
+- 仍有后续幕 → 下一批 Screenwriting Mode
+- 已完成最后一批 → QA Mode；如果用户明确要求，先进入 Asset Bible 整合
 
 目标：
 
-生成后边两幕剧本。
+生成后边两幕剧本，或对已完成项目执行整体 QA。
 
 ---
 
@@ -132,4 +147,4 @@ Prompt Mode + Generation Supervisor Mode
 
 则允许跳过当前阶段，进入下一批 Screenwriting Mode。
 
-但必须简短标注跳过状态。
+但必须简短标注跳过状态，并写入项目状态的 `skipped` 字段。风险只提示一次。

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "replace-with-project-id",
+  "project_manifest": "projects/replace-with-project-id/project.json",
+  "title": "未命名项目",
+  "total_units": null,
+  "unit_kind": "act",
+  "current_batch": 1,
+  "unit_range": {
+    "start": 1,
+    "end": 2
+  },
+  "stage": "worldbuilding",
+  "stage_status": "in_progress",
+  "completed": {
+    "worldbuilding": false,
+    "screenwriting": false,
+    "storyboard": false,
+    "prompt_supervision": false,
+    "asset_consolidation": false,
+    "qa": false,
+    "production_ready": false
+  },
+  "skipped": [],
+  "decisions": [],
+  "loaded_project_files": [],
+  "updated_at": "YYYY-MM-DDTHH:mm:ssZ"
+}

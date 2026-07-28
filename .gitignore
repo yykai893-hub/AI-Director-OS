@@ -9,11 +9,21 @@ desktop.ini
 *.swp
 *.swo
 
+# Local AI assistants
+.claude/
+.codex/
+.agents/
+
 # Environment & Secrets
 .env
 .env.*
+!.env.example
 *.key
 *.token
+*.pem
+*.p12
+*.pfx
+*.kdbx
 *_secret
 credentials.*
 secrets.*
@@ -24,6 +34,10 @@ logs/
 cache/
 __pycache__/
 *.pyc
+node_modules/
+*.sqlite
+*.sqlite3
+*.db
 
 # History & Private
 history/
@@ -32,17 +46,42 @@ drafts/
 *.bak
 *.tmp
 
-# Personal data — users should populate these themselves
-data/learning/lessons/*
-data/learning/reports/*
-memory/success/*
-memory/failure/*
-!data/learning/lessons/.gitkeep
-!data/learning/reports/.gitkeep
-!memory/success/.gitkeep
-!memory/failure/.gitkeep
+# Local audit reports
+/CONTEXT_REPORT.md
 
-# User project files (uncomment to ignore your own)
-# character_library/*
-# worldbook/world-*.md
-# outputs/*
+# Personal learning data
+/data/learning/lessons/*
+/data/learning/reports/*
+!/data/learning/lessons/.gitkeep
+!/data/learning/reports/.gitkeep
+
+# User projects and generated outputs
+/projects/*
+!/projects/README.md
+/outputs/*
+!/outputs/.gitkeep
+
+# Personal memory and character data
+/memory/*
+!/memory/.gitkeep
+!/memory/README.md
+!/memory/success/
+!/memory/success/.gitkeep
+!/memory/failure/
+!/memory/failure/.gitkeep
+/character_library/*
+!/character_library/.gitkeep
+!/character_library/README.md
+
+# User-created worlds and shot records
+/worldbook/*
+!/worldbook/README.md
+!/worldbook/_template.md
+/shot_library/shots/*
+!/shot_library/shots/.gitkeep
+
+# Personal reference assets; curated text examples remain public
+/references/*
+!/references/.gitkeep
+!/references/examples/
+!/references/examples/**
